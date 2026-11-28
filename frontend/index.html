@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>StreamPay — milestone-gated payroll streaming on Aevum</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header>
+  <h1>StreamPay</h1>
+  <p>Milestone-gated payroll streaming on Aevum Testnet (tUSD8). An employer funds once;
+  pay vests linearly after a cliff, milestone chunks release early on approval, and the
+  worker claims vested pay at any time. Demo only — read-only, no wallet, no real funds.</p>
+  <p>Demo clock: <b id="demo-now"></b>
+    <button id="clock-plus-1">+1 day</button>
+    <button id="clock-plus-7">+7 days</button>
+    <button id="clock-reset">Reset demo</button>
+  </p>
+</header>
+
+<main>
+  <section>
+    <h2>Create stream (demo)</h2>
+    <form id="create-form">
+      <label>Title <input name="title" value="New gig — 800 tUSD8" /></label>
+      <label>Worker address <input name="worker" value="0xB002000000000000000000000000000000000000" /></label>
+      <label>Total (tUSD8) <input name="total" type="number" min="1" value="800" /></label>
+      <label>Cliff (days) <input name="cliff" type="number" min="0" value="7" /></label>
+      <label>Duration after cliff (days) <input name="duration" type="number" min="1" value="30" /></label>
+      <label>Milestones, comma-separated (tUSD8) <input name="milestones" value="200, 100" /></label>
+      <label>Daily cap (tUSD8/day, 0 = none) <input name="cap" type="number" min="0" value="0" /></label>
+      <button type="submit">Create stream</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Streams</h2>
+    <div id="streams"></div>
+  </section>
+
+  <section>
+    <h2>Why streaming, not a lump sum?</h2>
+    <p>The worker sees pay accrue daily instead of waiting for one payment at the end.
+    The employer keeps control — approve a milestone to release a chunk early, or cancel
+    and get the unvested funds back — without holding funds in a custodial account.
+    The rules are verifiable on-chain: anyone can re-run the vesting math against the
+    contract state. A daily spend cap bounds how much can be claimed in one day, so a
+    compromised worker key cannot drain a stream in a day.</p>
+  </section>
+
+  <section>
+    <h2>Contracts</h2>
+    <div id="contracts"></div>
+  </section>
+
+  <section>
+    <h2>Known limits</h2>
+    <ul>
+      <li>Milestones are capped at 32 per stream.</li>
+      <li>The daily cap window is UTC days, not rolling 24h.</li>
+      <li>This page is a read-only demo until StreamPay is deployed and
+        <code>config.js</code> is filled in.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>StreamPay — Aevum Builder Challenge #1 (Payroll and Vesting) · demo (read-only, no wallet) ·
+  testnet deploy pending tQDAY from the faucet.</p>
+</footer>
+
+<script src="config.js"></script>
+<script src="vesting.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
