@@ -8,9 +8,9 @@ items at submission time.
 
 - **Name:** StreamPay
 - **Track:** Payroll and Vesting
-- **Repo:** `~/workspace/makefun/aevum-challenge/` (public GitHub link TODO)
-- **Access link:** [TODO — static frontend URL]
-- **Demo video:** [TODO — ≤3 min, or the live Demo Day call on 15 Dec]
+- **Repo:** https://github.com/prabowo-prabowo/streampay (public, MIT, pushed 9 Dec 2026)
+- **Access link:** [TODO — static frontend URL; frontend is read-only until the contract is deployed and `frontend/config.js` is filled in]
+- **Demo video:** [TODO — ≤3 min; script drafted in `demo/script.md`, blocked on deploy]
 - **Contract:** StreamPay on Aevum Testnet (chain 44005) [address TODO
   after deploy]; tUSD8 `0x456569838f1d43009A91ebA4263147Afd7233483`
 
